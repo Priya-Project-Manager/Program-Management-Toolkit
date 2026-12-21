@@ -13,6 +13,25 @@ A practical collection of reusable templates for planning, governing, tracking, 
 | [Stakeholder Register](templates/stakeholder-register.md) | Map stakeholders, influence, engagement needs, and communication cadence. |
 | [Executive Status Report](templates/executive-status-report.md) | Communicate delivery health, progress, decisions, and escalations. |
 
+
+## Interactive dashboard
+
+Open the [Project Pulse dashboard](index.html) for a browser-based portfolio demo featuring:
+- Portfolio KPIs and project health summary
+- Project progress bars and searchable project register
+- Filterable RAID register
+- Milestone tracker
+- CSV export of the sample project portfolio
+
+The dashboard is a self-contained HTML/CSS/JavaScript demo with fictional data. It does not connect to a backend or persist edits.
+
+### Publish with GitHub Pages
+
+1. Open the repository's **Settings → Pages**.
+2. Under **Build and deployment**, choose **Deploy from a branch**.
+3. Select the `main` branch and `/(root)` folder, then save.
+4. After GitHub Pages finishes publishing, open the site URL shown in the Pages settings.
+
 ## How to use
 
 1. Copy the relevant template into your project workspace.
