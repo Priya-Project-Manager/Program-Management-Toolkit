@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="An interactive project management dashboard demo with portfolio health, delivery tracking, milestones and RAID management.">
+<title>Project Pulse | Project Management Dashboard</title>
+<style>
+:root{--navy:#14243a;--ink:#1e293b;--muted:#718096;--line:#e7edf3;--bg:#f4f7fb;--white:#fff;--teal:#0f9d91;--teal-soft:#e5f6f3;--blue:#4776c7;--blue-soft:#edf3ff;--amber:#d58a21;--amber-soft:#fff4df;--red:#cf5b61;--red-soft:#fff0f0;--green:#21865b;--green-soft:#e8f6ef;--shadow:0 8px 28px rgba(24,45,75,.06)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}button,input,select{font:inherit}button{cursor:pointer}.shell{display:grid;grid-template-columns:238px 1fr;min-height:100vh}.sidebar{background:var(--navy);color:#d9e3ef;padding:28px 18px;display:flex;flex-direction:column;gap:30px}.brand{display:flex;align-items:center;gap:11px;padding:0 8px}.brand-mark{width:35px;height:35px;border-radius:11px;background:linear-gradient(135deg,#25b6a7,#4776c7);display:grid;place-items:center;color:white;font-weight:800;font-size:17px}.brand strong{font-size:15px;letter-spacing:.2px;color:white}.brand small{display:block;color:#9fb0c4;font-size:10px;letter-spacing:1.4px;text-transform:uppercase}.nav-label{padding:0 11px;color:#8295ad;font-size:10px;letter-spacing:1.5px;text-transform:uppercase;margin-bottom:8px}.nav{display:grid;gap:5px}.nav button{border:0;background:transparent;color:#b9c7d8;text-align:left;padding:11px 12px;border-radius:9px;display:flex;align-items:center;gap:12px;font-size:13px}.nav button:hover,.nav button.active{background:#263b56;color:#fff}.nav .ico{width:18px;text-align:center;font-size:16px}.side-note{margin-top:auto;border:1px solid #334963;background:#1b304a;padding:14px;border-radius:12px;color:#aebed0;font-size:11px}.side-note b{color:white;display:block;margin-bottom:5px}.main{padding:28px 34px 40px;min-width:0;max-width:1600px;width:100%;margin:auto}.topbar{display:flex;justify-content:space-between;align-items:center;gap:18px;margin-bottom:28px}.eyebrow{font-size:11px;color:var(--teal);font-weight:800;letter-spacing:1.3px;text-transform:uppercase}.topbar h1{font-size:25px;letter-spacing:-.7px;margin:4px 0 0;color:var(--navy)}.top-actions{display:flex;align-items:center;gap:10px}.date-chip,.demo-chip{background:white;border:1px solid var(--line);padding:9px 12px;border-radius:9px;color:#526176;font-size:12px}.demo-chip{background:var(--amber-soft);border-color:#f4dfb8;color:#936018;font-weight:700}.welcome{display:flex;justify-content:space-between;align-items:end;margin-bottom:18px}.welcome h2{font-size:18px;margin:0 0 3px;color:var(--navy)}.welcome p{margin:0;color:var(--muted);font-size:12px}.primary{background:var(--navy);color:white;border:0;padding:10px 14px;border-radius:8px;font-weight:650;font-size:12px}.primary:hover{background:#233b59}.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-bottom:17px}.card{background:var(--white);border:1px solid var(--line);border-radius:13px;box-shadow:var(--shadow)}.kpi{padding:17px 18px}.kpi-top{display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-size:11px;font-weight:650}.kpi-icon{width:29px;height:29px;border-radius:9px;display:grid;place-items:center;background:var(--blue-soft);color:var(--blue);font-size:15px}.kpi-value{font-size:27px;font-weight:750;color:var(--navy);letter-spacing:-1px;margin:8px 0 1px}.kpi-foot{font-size:10px;color:var(--muted)}.up{color:var(--green);font-weight:700}.middle{display:grid;grid-template-columns:1.55fr 1fr;gap:14px;margin-bottom:15px}.panel{padding:18px 19px}.panel-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;gap:10px}.panel-head h3{font-size:13px;margin:0;color:var(--navy)}.panel-head span{font-size:10px;color:var(--muted)}.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:10px;color:var(--muted)}.dot{display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:5px}.bar-list{display:grid;gap:13px}.bar-row{display:grid;grid-template-columns:130px 1fr 34px;align-items:center;gap:10px;font-size:11px}.bar-name{color:#566579;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.track{height:8px;background:#edf1f5;border-radius:20px;overflow:hidden}.fill{height:100%;border-radius:20px;background:var(--teal)}.bar-value{text-align:right;color:#4e5d70;font-weight:700}.health-list{display:grid;gap:14px}.health-item{display:flex;align-items:center;justify-content:space-between;font-size:11px}.health-label{display:flex;align-items:center;gap:8px;color:#566579}.health-count{font-weight:750;color:var(--navy)}.health-track{height:6px;background:#edf1f5;border-radius:10px;margin-top:6px;overflow:hidden}.health-track span{height:100%;display:block;border-radius:10px}.lower{display:grid;grid-template-columns:1.6fr 1fr;gap:14px}.table-wrap{overflow:auto}.toolbar{display:flex;gap:8px;align-items:center;margin-bottom:12px;flex-wrap:wrap}.toolbar input,.toolbar select{border:1px solid var(--line);border-radius:8px;padding:8px 10px;background:#fff;color:var(--ink);font-size:11px;outline:none}.toolbar input{min-width:180px;flex:1}.toolbar input:focus,.toolbar select:focus{border-color:var(--teal)}table{width:100%;border-collapse:collapse;white-space:nowrap}th{text-align:left;font-size:9px;color:#8995a5;text-transform:uppercase;letter-spacing:.8px;padding:9px 8px;border-bottom:1px solid var(--line)}td{padding:12px 8px;border-bottom:1px solid #eff2f6;font-size:11px;color:#536174}tbody tr:last-child td{border-bottom:0}.project-name{font-weight:700;color:#24364d}.sub{display:block;color:#9aa5b3;font-size:9px;margin-top:2px}.pill{display:inline-flex;align-items:center;padding:4px 8px;border-radius:20px;font-size:9px;font-weight:750}.pill.green{background:var(--green-soft);color:var(--green)}.pill.amber{background:var(--amber-soft);color:#a56a13}.pill.red{background:var(--red-soft);color:var(--red)}.pill.blue{background:var(--blue-soft);color:var(--blue)}.progress{display:flex;align-items:center;gap:7px}.progress .track{width:60px;height:5px}.progress b{font-size:10px;color:#59697c}.risk-list,.milestone-list{display:grid;gap:0}.risk-item,.mile-item{padding:11px 0;border-bottom:1px solid #eff2f6;display:flex;gap:10px;align-items:flex-start}.risk-item:last-child,.mile-item:last-child{border:0}.risk-mark{width:27px;height:27px;border-radius:8px;display:grid;place-items:center;flex-shrink:0;font-size:12px}.risk-mark.high{background:var(--red-soft);color:var(--red)}.risk-mark.medium{background:var(--amber-soft);color:var(--amber)}.risk-mark.low{background:var(--blue-soft);color:var(--blue)}.risk-copy,.mile-copy{min-width:0;flex:1}.risk-copy b,.mile-copy b{display:block;font-size:11px;color:#33445a}.risk-copy small,.mile-copy small{display:block;color:#929eac;font-size:10px;margin-top:3px}.risk-owner{font-size:9px;color:#7c8999;white-space:nowrap}.mile-date{font-size:10px;font-weight:750;color:#526176;white-space:nowrap}.view{display:none}.view.active{display:block}.section-title{display:flex;justify-content:space-between;align-items:end;margin:4px 0 16px}.section-title h2{font-size:19px;margin:0;color:var(--navy)}.section-title p{font-size:11px;color:var(--muted);margin:3px 0 0}.empty{padding:24px;text-align:center;color:var(--muted);font-size:12px}.footer{margin-top:18px;color:#98a3b1;font-size:10px;display:flex;justify-content:space-between;gap:10px}.toast{position:fixed;right:22px;bottom:22px;background:var(--navy);color:#fff;padding:12px 16px;border-radius:9px;box-shadow:var(--shadow);font-size:12px;opacity:0;transform:translateY(8px);transition:.2s;pointer-events:none}.toast.show{opacity:1;transform:translateY(0)}
+@media(max-width:1050px){.shell{grid-template-columns:190px 1fr}.main{padding:24px 20px}.kpis{grid-template-columns:repeat(2,1fr)}.middle,.lower{grid-template-columns:1fr}}@media(max-width:700px){.shell{display:block}.sidebar{padding:14px 15px;gap:13px}.brand{padding:0}.nav-label,.side-note{display:none}.nav{display:flex;overflow:auto}.nav button{white-space:nowrap;padding:9px 11px}.main{padding:20px 14px}.topbar{align-items:flex-start}.topbar h1{font-size:21px}.top-actions{flex-direction:column;align-items:flex-end}.date-chip{display:none}.welcome{align-items:flex-start;gap:12px}.welcome .primary{white-space:nowrap}.kpis{gap:9px}.kpi{padding:13px}.kpi-value{font-size:23px}.bar-row{grid-template-columns:100px 1fr 30px}.panel{padding:15px}.footer{flex-direction:column}}
+</style>
+</head>
+<body>
+<div class="shell">
+<aside class="sidebar">
+  <div class="brand"><div class="brand-mark">P</div><div><strong>Project Pulse</strong><small>Delivery workspace</small></div></div>
+  <div><div class="nav-label">Workspace</div><nav class="nav" aria-label="Main navigation">
+    <button class="active" data-view="overview"><span class="ico">▦</span>Overview</button>
+    <button data-view="projects"><span class="ico">▤</span>Projects</button>
+    <button data-view="raid"><span class="ico">⚑</span>RAID register</button>
+    <button data-view="milestones"><span class="ico">◷</span>Milestones</button>
+  </nav></div>
+  <div class="side-note"><b>DEMO WORKSPACE</b>All names, project data, dates and metrics are fictional sample data for portfolio demonstration.</div>
+</aside>
+<main class="main">
+  <header class="topbar"><div><div class="eyebrow">Portfolio control centre</div><h1 id="pageTitle">Overview</h1></div><div class="top-actions"><span class="demo-chip">● Demo data</span><span class="date-chip" id="today"></span></div></header>
+  <section id="overview" class="view active">
+    <div class="welcome"><div><h2>Good morning, Project Manager</h2><p>Here’s the latest delivery snapshot across your sample portfolio.</p></div><button class="primary" id="exportBtn">↓ Export project data</button></div>
+    <div class="kpis">
+      <article class="card kpi"><div class="kpi-top">Active projects <span class="kpi-icon">▤</span></div><div class="kpi-value" id="kpiProjects">5</div><div class="kpi-foot"><span class="up">Portfolio view</span> · across workstreams</div></article>
+      <article class="card kpi"><div class="kpi-top">On track <span class="kpi-icon" style="background:var(--green-soft);color:var(--green)">✓</span></div><div class="kpi-value" id="kpiOnTrack">3</div><div class="kpi-foot">Projects meeting current plan</div></article>
+      <article class="card kpi"><div class="kpi-top">At risk / off track <span class="kpi-icon" style="background:var(--amber-soft);color:var(--amber)">!</span></div><div class="kpi-value" id="kpiAtRisk">2</div><div class="kpi-foot">Require active management attention</div></article>
+      <article class="card kpi"><div class="kpi-top">Average completion <span class="kpi-icon" style="background:var(--teal-soft);color:var(--teal)">◔</span></div><div class="kpi-value" id="kpiCompletion">68%</div><div class="kpi-foot">Weighted equally across demo projects</div></article>
+    </div>
+    <div class="middle">
+      <article class="card panel"><div class="panel-head"><h3>Project delivery progress</h3><span>Completion by project</span></div><div class="bar-list" id="progressBars"></div></article>
+      <article class="card panel"><div class="panel-head"><h3>Portfolio health</h3><span>Current status</span></div><div class="health-list" id="healthList"></div></article>
+    </div>
+    <div class="lower">
+      <article class="card panel"><div class="panel-head"><h3>Project portfolio</h3><span>Latest snapshot</span></div><div class="table-wrap"><table><thead><tr><th>Project</th><th>Owner</th><th>Status</th><th>Progress</th></tr></thead><tbody id="overviewProjects"></tbody></table></div></article>
+      <article class="card panel"><div class="panel-head"><h3>Priority RAID items</h3><span>Top exposures</span></div><div class="risk-list" id="overviewRisks"></div></article>
+    </div>
+  </section>
+  <section id="projects" class="view">
+    <div class="section-title"><div><h2>Projects</h2><p>Search and filter the portfolio sample.</p></div><button class="primary" id="projectsExport">↓ Export CSV</button></div>
+    <article class="card panel"><div class="toolbar"><input id="projectSearch" type="search" placeholder="Search project or owner…" aria-label="Search projects"><select id="statusFilter" aria-label="Filter by status"><option value="All">All statuses</option><option>On track</option><option>At risk</option><option>Off track</option></select></div><div class="table-wrap"><table><thead><tr><th>Project / workstream</th><th>Owner</th><th>Target date</th><th>Status</th><th>Progress</th></tr></thead><tbody id="projectRows"></tbody></table></div></article>
+  </section>
+  <section id="raid" class="view">
+    <div class="section-title"><div><h2>RAID register</h2><p>Risks, assumptions, issues and dependencies requiring visibility.</p></div></div>
+    <article class="card panel"><div class="toolbar"><input id="raidSearch" type="search" placeholder="Search RAID items…" aria-label="Search RAID"><select id="raidType" aria-label="Filter RAID type"><option value="All">All types</option><option>Risk</option><option>Issue</option><option>Dependency</option><option>Assumption</option></select></div><div class="table-wrap"><table><thead><tr><th>ID / Type</th><th>Description</th><th>Priority</th><th>Owner</th><th>Next action</th><th>Due</th></tr></thead><tbody id="raidRows"></tbody></table></div></article>
+  </section>
+  <section id="milestones" class="view">
+    <div class="section-title"><div><h2>Milestone tracker</h2><p>Upcoming checkpoints and delivery commitments.</p></div></div>
+    <article class="card panel"><div class="toolbar"><select id="milestoneFilter" aria-label="Filter milestones"><option value="All">All milestones</option><option>Upcoming</option><option>Completed</option><option>At risk</option></select></div><div class="table-wrap"><table><thead><tr><th>Milestone</th><th>Project</th><th>Owner</th><th>Due date</th><th>Status</th></tr></thead><tbody id="milestoneRows"></tbody></table></div></article>
+  </section>
+  <footer class="footer"><span>Project Pulse · Interactive portfolio demo</span><span>Sample data only · No company or customer information</span></footer>
+</main>
+</div><div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script>
+const projects=[
+{id:"PRJ-101",name:"Enterprise platform upgrade",workstream:"Technology transformation",owner:"A. Morgan",target:"2027-02-18",status:"On track",progress:82},
+{id:"PRJ-102",name:"Global process template rollout",workstream:"Business enablement",owner:"J. Patel",target:"2027-03-12",status:"At risk",progress:64},
+{id:"PRJ-103",name:"Enterprise data quality initiative",workstream:"Data governance",owner:"S. Chen",target:"2027-02-28",status:"On track",progress:71},
+{id:"PRJ-104",name:"Customer onboarding automation",workstream:"Digital automation",owner:"R. Lewis",target:"2027-01-30",status:"Off track",progress:43},
+{id:"PRJ-105",name:"Analytics modernisation",workstream:"Data & analytics",owner:"M. Rivera",target:"2027-04-08",status:"On track",progress:80}
+];
+const raids=[
+{id:"R-001",type:"Risk",description:"Key specialist capacity may not cover the planned test window.",priority:"High",owner:"A. Morgan",action:"Confirm backup resource and secure allocation.",due:"2027-01-08"},
+{id:"I-002",type:"Issue",description:"A required integration test environment is not yet available.",priority:"High",owner:"R. Lewis",action:"Agree environment recovery plan with platform team.",due:"2027-01-05"},
+{id:"D-003",type:"Dependency",description:"Business approval is needed before template configuration is baselined.",priority:"Medium",owner:"J. Patel",action:"Schedule decision review and capture approval.",due:"2027-01-12"},
+{id:"A-004",type:"Assumption",description:"Regional representatives will be available for validation workshops.",priority:"Low",owner:"S. Chen",action:"Validate attendee list with regional leads.",due:"2027-01-15"},
+{id:"R-005",type:"Risk",description:"Late scope requests could affect the analytics release window.",priority:"Medium",owner:"M. Rivera",action:"Reconfirm scope and route changes through governance.",due:"2027-01-19"}
+];
+const milestones=[
+{name:"Integration test readiness",project:"Customer onboarding automation",owner:"R. Lewis",date:"2027-01-09",status:"At risk"},
+{name:"Design sign-off",project:"Global process template rollout",owner:"J. Patel",date:"2027-01-13",status:"Upcoming"},
+{name:"Upgrade regression exit",project:"Enterprise platform upgrade",owner:"A. Morgan",date:"2027-01-20",status:"Upcoming"},
+{name:"Data quality rules approved",project:"Enterprise data quality initiative",owner:"S. Chen",date:"2027-01-23",status:"Upcoming"},
+{name:"Analytics pilot complete",project:"Analytics modernisation",owner:"M. Rivera",date:"2026-12-18",status:"Completed"}
+];
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const statusClass=s=>s==="On track"?"green":s==="At risk"?"amber":s==="Off track"?"red":s==="Completed"?"green":"blue";
+const pill=s=>'<span class="pill '+statusClass(s)+'">'+esc(s)+'</span>';
+const progress=p=>'<div class="progress"><div class="track"><div class="fill" style="width:'+p+'%"></div></div><b>'+p+'%</b></div>';
+function renderOverview(){
+const avg=Math.round(projects.reduce((a,p)=>a+p.progress,0)/projects.length);
+$("kpiProjects").textContent=projects.length;$("kpiOnTrack").textContent=projects.filter(p=>p.status==="On track").length;$("kpiAtRisk").textContent=projects.filter(p=>p.status!=="On track").length;$("kpiCompletion").textContent=avg+"%";
+$("progressBars").innerHTML=projects.map(p=>'<div class="bar-row"><span class="bar-name" title="'+esc(p.name)+'">'+esc(p.name)+'</span><div class="track"><div class="fill" style="width:'+p.progress+'%;background:'+(p.status==="Off track"?"var(--red)":p.status==="At risk"?"var(--amber)":"var(--teal)")+'"></div></div><span class="bar-value">'+p.progress+'%</span></div>').join("");
+const counts=["On track","At risk","Off track"].map(s=>({s,n:projects.filter(p=>p.status===s).length}));
+$("healthList").innerHTML=counts.map(x=>'<div><div class="health-item"><span class="health-label"><i class="dot" style="background:'+(x.s==="On track"?"var(--green)":x.s==="At risk"?"var(--amber)":"var(--red)")+'"></i>'+x.s+'</span><b class="health-count">'+x.n+'</b></div><div class="health-track"><span style="width:'+(x.n/projects.length*100)+'%;background:'+(x.s==="On track"?"var(--green)":x.s==="At risk"?"var(--amber)":"var(--red)")+'"></span></div></div>').join("");
+$("overviewProjects").innerHTML=projects.slice(0,4).map(p=>'<tr><td><span class="project-name">'+esc(p.name)+'</span><span class="sub">'+p.id+'</span></td><td>'+esc(p.owner)+'</td><td>'+pill(p.status)+'</td><td>'+progress(p.progress)+'</td></tr>').join("");
+$("overviewRisks").innerHTML=raids.filter(r=>r.priority==="High").map(r=>'<div class="risk-item"><div class="risk-mark high">!</div><div class="risk-copy"><b>'+esc(r.description)+'</b><small>'+r.id+' · '+esc(r.type)+' · Due '+esc(r.due)+'</small></div></div>').join("");
+}
+function renderProjects(){
+const q=$("projectSearch").value.toLowerCase(),s=$("statusFilter").value;
+const rows=projects.filter(p=>(s==="All"||p.status===s)&&(p.name+" "+p.owner+" "+p.id+" "+p.workstream).toLowerCase().includes(q));
+$("projectRows").innerHTML=rows.length?rows.map(p=>'<tr><td><span class="project-name">'+esc(p.name)+'</span><span class="sub">'+p.id+' · '+esc(p.workstream)+'</span></td><td>'+esc(p.owner)+'</td><td>'+esc(p.target)+'</td><td>'+pill(p.status)+'</td><td>'+progress(p.progress)+'</td></tr>').join(""):'<tr><td colspan="5" class="empty">No projects match your search.</td></tr>';
+}
+function renderRaid(){
+const q=$("raidSearch").value.toLowerCase(),t=$("raidType").value;
+const rows=raids.filter(r=>(t==="All"||r.type===t)&&(r.id+" "+r.description+" "+r.owner+" "+r.action).toLowerCase().includes(q));
+$("raidRows").innerHTML=rows.length?rows.map(r=>'<tr><td><b>'+r.id+'</b><span class="sub">'+r.type+'</span></td><td style="white-space:normal;min-width:210px">'+esc(r.description)+'</td><td>'+pill(r.priority==="High"?"Off track":r.priority==="Medium"?"At risk":"On track").replace("Off track","High").replace("At risk","Medium").replace("On track","Low")+'</td><td>'+esc(r.owner)+'</td><td style="white-space:normal;min-width:210px">'+esc(r.action)+'</td><td>'+esc(r.due)+'</td></tr>').join(""):'<tr><td colspan="6" class="empty">No RAID items match your search.</td></tr>';
+}
+function renderMilestones(){
+const f=$("milestoneFilter").value;
+const rows=milestones.filter(m=>f==="All"||m.status===f);
+$("milestoneRows").innerHTML=rows.map(m=>'<tr><td><b class="project-name">'+esc(m.name)+'</b></td><td>'+esc(m.project)+'</td><td>'+esc(m.owner)+'</td><td>'+esc(m.date)+'</td><td>'+pill(m.status)+'</td></tr>').join("");
+}
+function showToast(msg){const t=$("toast");t.textContent=msg;t.classList.add("show");setTimeout(()=>t.classList.remove("show"),2400)}
+document.querySelectorAll(".nav button").forEach(b=>b.addEventListener("click",()=>{document.querySelectorAll(".nav button").forEach(x=>x.classList.toggle("active",x===b));document.querySelectorAll(".view").forEach(v=>v.classList.toggle("active",v.id===b.dataset.view));$("pageTitle").textContent=b.textContent.trim()}));
+["projectSearch","statusFilter"].forEach(id=>$(id).addEventListener(id==="projectSearch"?"input":"change",renderProjects));
+["raidSearch","raidType"].forEach(id=>$(id).addEventListener(id==="raidSearch"?"input":"change",renderRaid));
+$("milestoneFilter").addEventListener("change",renderMilestones);
+function exportCSV(){
+const headers=["Project ID","Project","Workstream","Owner","Target date","Status","Progress"];
+const lines=[headers,...projects.map(p=>[p.id,p.name,p.workstream,p.owner,p.target,p.status,p.progress+"%"])];
+const csv=lines.map(row=>row.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(",")).join("\r\n");
+const blob=new Blob([csv],{type:"text/csv;charset=utf-8"}),url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download="project-portfolio-demo.csv";a.click();URL.revokeObjectURL(url);showToast("Project data exported as CSV.");
+}
+$("exportBtn").addEventListener("click",exportCSV);$("projectsExport").addEventListener("click",exportCSV);
+$("today").textContent=new Intl.DateTimeFormat("en-IN",{day:"2-digit",month:"short",year:"numeric"}).format(new Date());
+renderOverview();renderProjects();renderRaid();renderMilestones();
+</script>
+</body></html>
